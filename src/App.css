@@ -1,38 +1,399 @@
-.App {
-  text-align: center;
+/* ===============================
+   GLOBAL RESET & BASE
+================================ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body{
+  background:#0f172a;
+  color:#ffffff;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* ===============================
+   NAVBAR
+================================ */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background:#020617;
+}
+
+.navbar ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.navbar ul li{
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.navbar ul li:hover{
+  color:#ef4444;
+}
+
+/* ===============================
+   HERO SECTION
+================================ */
+.hero{
+  min-height:80vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(135deg,#1e293b,#020617);
+  padding:40px 20px;
+}
+
+.hero h2{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.hero button{
+  margin-top:20px;
+  padding:12px 32px;
+  background:#ef4444;
+  border:none;
+  color:white;
+  font-size:16px;
+  border-radius:30px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+
+/* ===============================
+   COMMON SECTION
+================================ */
+.section{
+  padding:70px 40px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:40px;
+  font-size:32px;
+  animation:titleFade 1s ease;
+}
+
+.dark{
+  background:#020617;
+}
+
+/* ===============================
+   CARDS (EXERCISES)
+================================ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#020617;
+  padding:25px;
+  border-radius:18px;
+  transition:all 0.4s ease;
+  animation:cardFadeUp 0.8s ease forwards;
+  opacity:0;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 20px 40px rgba(239,68,68,0.25);
+}
+
+.card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:12px;
+  margin:8px 0;
+  transition:transform 0.4s ease;
+}
+
+.card img:hover{
+  transform:scale(1.08);
+}
+
+/* stagger animation */
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.3s;}
+.card:nth-child(3){animation-delay:0.5s;}
+.card:nth-child(4){animation-delay:0.7s;}
+
+/* ===============================
+   TESTIMONIALS (AUTO SLIDER)
+================================ */
+.single-review{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.testimonial-card{
+  width:100%;
+  max-width:420px;
+  min-height:320px;
+  background:#020617;
+  padding:30px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,0.45);
+  animation:fadeSlide 0.7s ease;
+}
+
+.testimonial-card img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid #ef4444;
+  margin-bottom:18px;
+}
+
+.testimonial-card p{
+  font-size:16px;
+  line-height:1.6;
+  color:#e5e7eb;
+  margin-bottom:12px;
+}
+
+.testimonial-card h4{
+  font-size:15px;
+  color:#22c55e;
+  font-weight:600;
+}
+
+/* ===============================
+   BMI CALCULATOR
+================================ */
+.bmi-card{
+  max-width:360px;
+  margin:0 auto;
+  background:#020617;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.45);
+  text-align:center;
+}
+
+.bmi-card input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+}
+
+.bmi-card button{
+  width:100%;
+  padding:12px;
+  background:#ef4444;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.bmi-result{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+}
+
+/* ===============================
+   MEMBERSHIP PLANS
+================================ */
+.plans-wrapper{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+}
+
+.plan-card{
+  background:#020617;
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+  position:relative;
+  transition:all 0.4s ease;
+  box-shadow:0 14px 35px rgba(0,0,0,0.45);
+}
+
+.plan-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 22px 50px rgba(239,68,68,0.3);
+}
+
+.plan-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:18px;
+}
+
+.plan-price{
+  font-size:24px;
+  color:#22c55e;
+  margin-bottom:18px;
+}
+
+.plan-card ul{
+  list-style:none;
+  margin-bottom:22px;
+}
+
+.plan-card ul li{
+  margin:8px 0;
+  color:#e5e7eb;
+}
+
+.plan-card button{
+  width:100%;
+  padding:12px;
+  background:#ef4444;
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.popular-plan{
+  border:2px solid #ef4444;
+  transform:scale(1.05);
+}
+
+.badge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:#ef4444;
+  color:white;
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:20px;
+}
+
+/* ===============================
+   CONTACT
+================================ */
+.contact-box{
+  max-width:320px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-box input,
+.contact-box textarea{
+  padding:12px;
+  border-radius:8px;
+  border:none;
+}
+
+.contact-box button{
+  padding:12px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer{
+  background:#020617;
+  padding:30px;
+  text-align:center;
+  color:#cbd5f5;
+}
+
+.footer h3{
+  color:#ef4444;
+}
+
+.copy{
+  margin-top:15px;
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1;}
+}
+
+@keyframes slide{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1;}
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(239,68,68,0.7);}
+  100%{box-shadow:0 0 0 20px rgba(239,68,68,0);}
+}
+
+@keyframes cardFadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeSlide{
+  from{opacity:0; transform:translateY(10px) scale(0.97);}
+  to{opacity:1; transform:translateY(0) scale(1);}
+}
+
+@keyframes titleFade{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1;}
+}
+
+/* ===============================
+   MOBILE RESPONSIVE
+================================ */
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .hero h2{
+    font-size:36px;
+  }
+
+  .section{
+    padding:50px 20px;
+  }
+
+  .popular-plan{
+    transform:scale(1);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media(max-width:480px){
+  .hero h2{
+    font-size:30px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .testimonial-card{
+    max-width:95%;
+    min-height:auto;
   }
 }
